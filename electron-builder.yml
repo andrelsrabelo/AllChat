@@ -1,0 +1,49 @@
+appId: com.allchat.desktop
+productName: AllChat
+copyright: © 2026 André
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - assets/**/*
+  - package.json
+
+asar: true
+# O node-telegram-bot-api usa `request`, que resolve arquivos em tempo de
+# execução — deixá-lo fora do asar evita erros de módulo não encontrado.
+asarUnpack:
+  - node_modules/node-telegram-bot-api/**
+  # O ícone da bandeja é lido por API nativa do Windows; fora do asar evita
+  # qualquer surpresa de resolução de caminho.
+  - assets/**
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AllChat
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+
+# Auto-update: descomente e aponte para onde os .exe/latest.yml serão hospedados.
+# publish:
+#   provider: generic
+#   url: https://exemplo.com/allchat/releases
